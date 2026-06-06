@@ -9,7 +9,7 @@ app.use(cors());
 app.use(express.json());
 app.use('/api', userRoutes);
 
-sequelize.sync({ alter: false })
+sequelize.sync({ alter:true })
   .then(() => console.log("Database synced"))
   .catch(err => console.error(err));
 

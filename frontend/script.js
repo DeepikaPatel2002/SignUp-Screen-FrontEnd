@@ -7,13 +7,20 @@ document.getElementById('signupForm').addEventListener('submit', (e) => {
   const email = document.getElementById('email').value;
   const password = document.getElementById('password').value;
 
-  axios.post(`${apiURL}/signup`, { name, email, password })
-    .then(res => {
-      alert("Signup successful!");
-      window.location.href = "login.html";
-    })
-    .catch(err => {
-      alert("Signup failed!");
-      console.error(err);
-    });
+
+
+    axios.post(`${apiURL}/signup`, { name, email, password })
+  .then(res => {
+    alert("Signup successful!");
+    window.location.href = "index.html";
+  })
+  .catch(err => {
+    if (err.response && err.response.status === 403) {
+      alert("This email is already registered. Please log in instead!");
+    } else {
+      alert("Signup failed! Please try again.");
+    }
+    console.error("Signup error:", err.response?.data || err);
+  });
+
 });
